@@ -422,7 +422,12 @@ function go(k){step=k;S.classList.toggle('closed',k==3);S.classList.toggle('adr'
 $('#go').onclick=e=>{if(step!=1)return;e.preventDefault();if(nb())go(2);else $('#e3').textContent='Ajoute au moins un parfum au panier.'};
 $('#pick').innerHTML=P.map((o,i)=>`<button data-add="${i}" aria-label="Ajouter ${o.n}"><img src="img/${o.k}.webp?v=2" alt=""><em hidden></em>${o.n}</button>`).join('');
 const open=()=>{go(1);P.forEach((_,i)=>was[i]=0);S.showModal();sheet();};
-$('#bag').onclick=open;$('#see').onclick=open;$('#buy').onclick=open;S.addEventListener('close',()=>count());
+$('#bag').onclick=open;$('#see').onclick=open;
+// « Effectuer un achat » : la page glisse vers le premier parfum, comme avec le doigt
+let gl=0;const halt=()=>{cancelAnimationFrame(gl);gl=0};['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>gl&&halt(),{passive:true}));
+$('#buy').onclick=()=>{halt();T=tops();const a=scrollY,b=T.m;if(calm.matches)return scrollTo(0,b);let t0=0;
+  const f=ms=>{t0=t0||ms;const p=clamp((ms-t0)/1700),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,a+(b-a)*e);gl=p<1?requestAnimationFrame(f):0};gl=requestAnimationFrame(f)};
+S.addEventListener('close',()=>count());
 // validation : lieu et numéro obligatoires
 const telOk=v=>{const d=v.replace(/[^\d+]/g,'');return /^\+\d{8,15}$/.test(d)||/^00\d{8,15}$/.test(d)||/^0[157]\d{8}$/.test(d)||/^2[1257]\d{8}$/.test(d)};
 const chk=(q,e,ok,t)=>{$(q).setAttribute('aria-invalid',!ok);$(e).textContent=ok?'':t;return ok};
