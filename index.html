@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafiLuxe, parfums</title>
+<meta name="description" content="SafiLuxe : Aimant, Royal Blue, Clean Girl, Zeste et Emprise. Eaux de parfum 50 ml, pour elle et pour lui.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a0a">
+<meta property="og:title" content="SafiLuxe, parfums">
+<meta property="og:description" content="Un parfum qui reste après toi.">
+<meta property="og:image" content="https://phophana02-ai.github.io/safiluxe/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://phophana02-ai.github.io/safiluxe/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+@font-face{font-family:Marcellus;src:url(font/marcellus-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Jost;font-weight:400;src:url(font/jost-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Jost;font-weight:500 600;src:url(font/jost-latin-500-normal.woff2);font-display:swap}
+:root{--d:Marcellus,"Times New Roman",serif;--di:normal;--dc:uppercase;--ds:.05em;--k:1}
+:root{color-scheme:light;--night:#0b0a0a;--gold:#e2b65f;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:#fff;font:18px/1.5 Jost,Futura,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:var(--d);font-style:var(--di);font-weight:400;margin:0;line-height:1.06;letter-spacing:-.01em}
+p{margin:0}img{display:block;max-width:100%}
+button{font:500 17px Jost,Futura,sans-serif;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.pill{height:52px;padding:0 26px;border-radius:26px;background:var(--b,#fff);color:var(--f,#111);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.pill:active{transform:scale(.94)}
+.q{flex:none}
+.q .st{display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:26px;background:var(--b,#fff);color:var(--f,#111);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.q .st button{width:48px;height:100%;font-size:24px;line-height:1;border-radius:26px}
+.q .st button:active{transform:scale(.85)}
+.q .st span{min-width:26px;text-align:center;font-weight:600;font-size:19px}
+@keyframes pop{from{transform:scale(.86)}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.orb,.p{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;z-index:20;inset:0 0 auto;height:64px;padding:0 max(20px,4vw);display:flex;align-items:center;justify-content:space-between;color:var(--ink);transition:color .35s,background .35s;pointer-events:none}
+header.solid{background:#fff}
+header>*{pointer-events:auto}
+header a{font:var(--di) 400 calc(22px*var(--k)) var(--d);text-transform:var(--dc);letter-spacing:var(--ds);color:inherit;text-decoration:none;line-height:44px}
+#bag{height:44px;min-width:60px;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:600}
+</style>
+<header><a href="#haut">SafiLuxe</a><button id="bag" aria-label="Ouvrir le panier"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.500 6.500h13l-.8 11H4.300z"/><path d="M7 8.500V5a3 3 0 0 1 6 0v3.500"/></svg><span id="n">0</span></button></header>
+
+<style>
+#haut{height:145vh;height:145svh}
+#haut{--bh:51vh;--by:61vh;--cx:50%}
+#ring{position:absolute;left:var(--cx);top:var(--by);width:0;height:0}
+.rb{position:absolute;left:0;bottom:0;height:var(--bh);aspect-ratio:290/820;padding:0;margin-left:calc(var(--bh)*-.177);transform-origin:50% 100%;will-change:transform}
+.rb img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rb .mir{top:99.5%;transform:scaleY(-1);opacity:.28;-webkit-mask:linear-gradient(transparent 74%,#000);mask:linear-gradient(transparent 74%,#000)}
+.glow{position:absolute;left:var(--cx);top:calc(var(--by) - var(--bh)*.55);width:130vh;height:130vh;margin:-65vh;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);opacity:0;will-change:opacity}
+.sol{position:absolute;left:var(--cx);top:var(--by);width:96vh;height:15vh;margin:-7vh -48vh;border-radius:50%;background:radial-gradient(closest-side,#ffe2a83d,transparent)}
+#hn{position:absolute;left:var(--cx);top:calc(var(--by) + 1.6vh);translate:-50% 0;font:400 19px/1.2 var(--d);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#ffe2a8;will-change:opacity}
+#haut .fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 58%,#0b0a0a 88%)}
+.beam{position:absolute;top:-20%;left:-60%;width:38%;height:150%;rotate:18deg;background:linear-gradient(90deg,transparent,#ffdf9a3d,transparent);animation:beam 7s 1.2s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes beam{0%{transform:none}45%,100%{transform:translateX(620%)}}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#htxt{position:absolute;pointer-events:none;left:max(20px,4vw);right:max(20px,4vw);bottom:max(28px,4vh);will-change:transform,opacity}
+h1{font-size:calc(clamp(42px,11.6vw,98px)*var(--k))}
+h1 span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.12em}
+h1 i{display:inline-block;font-style:normal;white-space:pre;animation:rise 1.1s calc(.15s + var(--i)*28ms) cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{transform:translateY(115%) rotate(9deg)}}
+#htxt p{margin-top:12px;color:#d9d2ca;animation:up 1s 1s backwards}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.cue{position:absolute;right:0;bottom:2px;width:1px;height:54px;background:#ffffff40;overflow:hidden}
+.cue::after{content:"";position:absolute;inset:0;background:var(--gold);animation:cue 1.9s infinite cubic-bezier(.7,0,.3,1)}
+@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(min-width:900px){#haut{--bh:62vh;--by:83vh;--cx:69%}#haut .fade{background:none}#hn{font-size:22px;top:calc(var(--by) + 3vh)}#htxt{bottom:auto;top:50%;translate:0 -50%;right:46%}h1{font-size:calc(clamp(52px,6.2vw,100px)*var(--k))}.cue{display:none}}
+@media(max-width:899px) and (max-height:730px){#haut{--bh:43vh;--by:53vh}#hn{font-size:17px;top:calc(var(--by) + 1vh)}h1{font-size:clamp(36px,10.6vw,60px)}}
+#htxt p{text-wrap:balance;padding-right:18px}
+</style>
+<section id="haut" data-ink="#fff"><div class="pin">
+<div id="glows"></div><div class="sol"></div><div class="beam"></div><div id="ring"></div><div class="fade"></div><div id="hn" aria-hidden="true"></div><canvas id="dust"></canvas>
+<div id="htxt"><h1 aria-label="Un parfum qui reste après toi."></h1><p>La collection SafiLuxe, pour elle et pour lui.</p><span class="cue"></span></div>
+</div></section>
+
+<style>
+#mondes{position:relative}
+.world{position:absolute;inset:0;overflow:hidden;color:var(--wi)}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,var(--c1),var(--c2) 72%)}
+.name{position:absolute;z-index:2;left:0;right:0;bottom:calc(max(26px,3.5vh) + 60px);text-align:center;white-space:nowrap;line-height:1.12;text-transform:var(--dc);letter-spacing:var(--ds);overflow:hidden;padding:.06em 0 .1em}
+.name i{display:inline-block;font-style:inherit;white-space:pre;will-change:transform}
+.name i:last-child{letter-spacing:0}
+.name i b{display:inline-block;font-weight:400;animation:foil 5s calc(var(--j)*.09s) infinite}
+@keyframes foil{0%,30%,100%{color:var(--wi)}14%{color:var(--hi)}}
+.bot{position:absolute;left:50%;top:10%;height:59%;aspect-ratio:290/820;translate:-50% 0;will-change:transform}
+.bot>div{height:100%;position:relative;animation:float 6s ease-in-out infinite}
+.bot img{height:100%;width:100%}
+.sheen{position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;overflow:hidden}
+.sheen b{position:absolute;inset:-10% 0;width:45%;background:linear-gradient(90deg,transparent,#ffffff8c,transparent);will-change:transform}
+.shade{position:absolute;left:50%;top:69%;width:34vh;height:5vh;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#0009,transparent)}
+@keyframes float{50%{transform:translateY(-14px)}}
+.ing{position:absolute;will-change:transform}
+.ing img{width:100%;animation:float 5s ease-in-out infinite;animation-delay:var(--dl)}
+.bot,.fr,.orb.av{z-index:1}
+.deco{position:absolute;left:50%;top:40%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;will-change:transform;color:var(--dk)}
+.deco svg{width:100%;height:100%;overflow:visible;display:block}
+.spin{animation:spin 60s linear infinite;transform-origin:0 0}.spin.rev{animation-duration:90s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flow{animation:flow 5s linear infinite}@keyframes flow{to{stroke-dashoffset:-60}}
+.wave{animation:wave 14s linear infinite}@keyframes wave{to{transform:translateX(-200px)}}
+.bk,.orb{position:absolute;will-change:transform}
+.bk img{width:100%;animation:drift var(--t) ease-in-out var(--dl) infinite alternate}
+@keyframes drift{from{transform:translate(-9%,8%) rotate(-16deg)}to{transform:translate(9%,-12%) rotate(20deg) scale(1.08)}}
+.orb{left:50%;top:51%}.orb img{width:100%}
+.p{position:absolute;left:var(--x);top:0;width:var(--s);height:var(--s);animation:fall var(--t) linear var(--dl) infinite}
+.p.up{animation-direction:reverse}
+@keyframes fall{from{transform:translate(0,-6vh) rotate(0);opacity:0}12%{opacity:1}50%{transform:translate(9vw,34vh) rotate(200deg)}86%{opacity:1}to{transform:translate(-3vw,71vh) rotate(420deg);opacity:0}}
+.lime{height:calc(var(--s)*.22);border-radius:2px;background:#2b1604}
+.eau{border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#9fdcff66 35%,#6fc3ff22 70%,#ffffff80)}
+.petale{border-radius:80% 8% 80% 8%;background:linear-gradient(135deg,#fff,#ffc9b8)}
+.jus{border-radius:50% 50% 50% 4%;background:radial-gradient(circle at 35% 30%,#fdffd0,#d4ea3a 60%,#9dbd12)}
+.pepin{height:calc(var(--s)*1.35);border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#7a5a3a,#1c0f0a 60%);box-shadow:0 0 0 2px #f0a32a99}
+.world:not(.live) *{animation-play-state:paused}
+.cap{position:absolute;z-index:2;left:max(20px,4vw);right:max(20px,4vw);bottom:max(26px,3.500vh);display:flex;align-items:center;justify-content:space-between;gap:16px;will-change:transform,opacity}
+.cap b{display:block;font-size:20px;font-weight:600}
+#dots{position:absolute;z-index:3;right:6px;top:50%;translate:0 -50%;display:grid}
+#dots button{width:32px;height:36px;display:grid;place-items:center}
+#dots button::after{content:"";width:7px;height:7px;border-radius:9px;background:var(--ink);opacity:.45;transition:height .35s,opacity .35s}
+#dots .on::after{height:26px;opacity:1}
+@media(min-width:900px){.deco{width:112vmin;height:112vmin;margin:-56vmin 0 0 -56vmin;top:38%}.cap{left:50%;right:auto;translate:-50% 0;width:560px}.bot{height:61%;top:9%}}
+</style>
+<section id="mondes"><div class="pin"><div id="w"></div><nav id="dots" aria-label="Aller à un parfum"></nav></div></section>
+
+<style>
+#strip{background:#fff;color:#111;overflow:hidden;padding:84px 0 0}
+#strip div{display:flex;width:max-content;animation:mar 26s linear infinite}
+#strip span{text-transform:var(--dc);letter-spacing:var(--ds);font-size:calc(clamp(46px,11vw,112px)*var(--k));padding-right:.45em;white-space:nowrap}
+#strip span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px #111}
+@keyframes mar{to{transform:translateX(-50%)}}
+#coll{background:#fff;color:#111;padding:36px max(16px,4vw) 72px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px;perspective:1100px}
+.card{display:block;text-align:left;padding:0;transition:transform .5s cubic-bezier(.2,.9,.3,1);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));color:#111}
+.card:first-child{grid-column:1/-1}
+.ph{display:block;position:relative;overflow:hidden;border-radius:22px;aspect-ratio:987/1080}
+.card:first-child .ph{aspect-ratio:1/1.02}
+.ph img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff70 50%,transparent 60%);transform:translateX(-110%)}
+.card.in .ph{animation:open 1.1s cubic-bezier(.16,1,.3,1) backwards}
+.card.in .ph::after{animation:gl 1.3s .5s both}
+@keyframes open{from{clip-path:inset(100% 0 0 0 round 22px)}to{clip-path:inset(0 round 22px)}}
+@keyframes gl{to{transform:translateX(110%)}}
+.card.wait .ph{clip-path:inset(100% 0 0 0)}
+.card strong{display:block;margin-top:14px;font:var(--di) 400 calc(21px*var(--k))/1.15 var(--d);text-transform:var(--dc);letter-spacing:var(--ds)}
+.card small{display:block;font-size:16px;color:#55504c;margin:4px 0 10px}
+.card .q .pill{width:100%;height:46px;font-size:16px}.card .q .st{height:46px}
+@media(min-width:900px){#coll{grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 20px}.card,.card:first-child{grid-column:span 2}.card:nth-child(-n+2){grid-column:span 3}.card:nth-child(-n+2) .ph{aspect-ratio:1/.8}.ph img{object-position:50% 40%}}
+</style>
+<div id="strip" aria-hidden="true"><div class="big"></div></div>
+<section id="coll" data-ink="#111" aria-label="La collection"></section>
+
+<style>
+#fin{position:relative;background:#4a1226;overflow:hidden;text-align:center;padding:84px 20px 0}
+#fin h2{font-size:clamp(42px,9vw,96px);max-width:11em;margin:0 auto 28px;text-wrap:balance}
+#row{display:flex;justify-content:center;gap:1.5vw;margin:48px -30px -9vh;height:54vh}
+#row img{height:100%;width:auto;flex:none;max-width:none;will-change:transform}
+@media(max-width:700px){#row{height:38vh;gap:0}}
+footer{background:var(--night);padding:26px max(20px,4vw) 34px;font-size:14px;color:#b9b0a8;position:relative}
+#sheet{position:fixed;inset:auto 0 0;width:100%;max-width:520px;max-height:88vh;margin:0 auto;border:0;border-radius:28px 28px 0 0;padding:26px 20px 24px;background:#fff;color:#111;overflow:auto}
+#sheet[open]{animation:sheet .55s cubic-bezier(.16,1,.3,1)}
+#sheet::backdrop{background:#0009}
+@keyframes sheet{from{transform:translateY(100%)}}
+#sheet h2{font-size:36px;margin-bottom:8px}
+.li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #e6e2de}
+.li img{height:64px;width:auto}.li div{flex:1}.li b{display:block}
+.li button{width:44px;height:44px;border-radius:22px;background:#f2efec;font-size:20px}
+.tot{display:flex;justify-content:space-between;font-size:21px;font-weight:600;padding:18px 0}
+#sheet .pill{width:100%}
+#sheet pre{white-space:pre-wrap;font:17px/1.5 Jost,Futura,sans-serif;background:#dff5dc;border-radius:18px 18px 4px;padding:16px;margin:0 0 14px;animation:up .6s}
+.x{position:absolute;right:14px;top:18px;height:44px;padding:0 14px}
+.fly{position:fixed;z-index:30;pointer-events:none}
+</style>
+<section id="fin" data-ink="#fff"><h2>Lequel va rester après toi&nbsp;?</h2><button class="pill" id="see">Voir mon panier</button><div id="row"></div></section>
+<footer>Aperçu du site SafiLuxe. Aucune commande n’est envoyée depuis cette page.</footer>
+<dialog id="sheet" aria-label="Panier"></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0FCFA';
+// ing : image, gauche %, haut %, largeur (vmin), direction d'entrée x/y
+const P=[
+{k:'aimant',dk:'#5a3006',pt:'lime',bk:[['a-bois',-14,8,54],['a-vanille',55,8,46],['a-bois-f',62,34,46],['aimant-2-f',4,36,17],['aimant-2-f',30,1,13],['aimant-2-f',84,2,16]],or:['aimant-2','a-vanille','r-ambre','aimant-2','a-bois'],
+ n:'Aimant',p:25000,c1:'#f0c878',c2:'#a86a1e',i:'#1a0f05',h:'#6b3305',ing:[['aimant-1',-9,52,38,-1,.5],['aimant-2',76,17,21,1,-.7],['aimant-2',70,60,30,1,.8]]},
+{k:'royal-blue',dk:'#e9bd62',pt:'eau',bk:[['zeste-1',-9,30,38],['r-fleur',63,12,32],['r-feuille',12,9,22],['royal-1-f',72,28,34],['r-fleur-f',36,1,15],['r-feuille',78,33,24,75]],or:['r-fleur','r-ambre','r-feuille','zeste-1','r-fleur'],
+ n:'Royal Blue',p:25000,c1:'#1f58c4',c2:'#041848',i:'#fff',h:'#7fd0ff',ing:[['royal-1',66,50,50,1,.5],['aimant-2',2,60,24,-1,.8],['royal-1',-14,12,34,-1,-.6]]},
+{k:'clean-girl',dk:'#fff',pt:'petale',bk:[['c-peche-g',-12,28,44],['c-fleur',58,6,40],['c-fleur',18,2,28],['c-peche-f',76,26,32],['clean-1-f',34,0,16],['c-fleur',-6,50,30]],or:['c-fleur','clean-1','c-fleur','clean-1','c-fleur'],
+ n:'Clean Girl',p:25000,c1:'#fff0e6',c2:'#efb39a',i:'#4a1a16',h:'#96352a',ing:[['clean-1',62,52,42,1,.6],['clean-1',-10,14,30,-1,-.6],['clean-1',0,62,24,-1,.9]]},
+{k:'zeste',dk:'#fbffd6',pt:'jus',bk:[['z-feuille',-6,8,42],['z-feuille',60,24,48],['zeste-1-f',2,30,24],['z-feuille-f',34,-3,28],['zeste-1-f',56,3,17],['z-feuille',12,38,30]],or:['zeste-1','z-feuille','zeste-1','z-feuille','zeste-1'],
+ n:'Zeste',p:25000,c1:'#eaf77a',c2:'#8fbf1f',i:'#0c3018',h:'#1f6e2c',ing:[['zeste-1',-10,49,42,-1,.6],['zeste-2',58,60,50,1,.7],['zeste-1',76,13,27,1,-.8]]},
+{k:'emprise',dk:'#f0a93a',pt:'pepin',bk:[['e-feuille',-12,33,52,-28],['e-feuille',56,13,54,-38],['emprise-1-f',72,28,26],['emprise-1-f',30,0,17],['e-feuille-f',10,9,32,35],['e-feuille',64,42,44,24]],or:['emprise-1','e-feuille','emprise-1','e-feuille','emprise-1'],
+ n:'Emprise',p:25000,c1:'#8c2a4a',c2:'#35081a',i:'#ffe9a8',h:'#fffdf2',ing:[['emprise-1',62,50,46,1,.6],['emprise-1',-12,13,32,-1,-.7],['emprise-1',-2,63,24,-1,.8]]}];
+
+// titre lettre par lettre
+let c=0;$('h1').innerHTML=['Un parfum','qui reste','après toi.'].map(l=>'<span aria-hidden="true">'+[...l].map(x=>`<i style="--i:${c++}">${x}</i>`).join('')+'</span>').join('');
+
+// décors dessinés, un par parfum
+const S0='<svg viewBox="-300 -300 600 600" fill="none" stroke="currentColor" aria-hidden="true">',R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const DECO=[
+ S0+R(6,i=>[-1,1].map(s=>`<ellipse class="flow" cx="${s*(26+i*24)}" rx="${26+i*24}" ry="${50+i*42}" stroke-width="${2.6-i*.3}" stroke-dasharray="${14+i*4} ${16-i*4>4?16-i*4:6} 4 ${26-(14+i*4)>0?26-(14+i*4):4}" opacity="${.62-i*.07}" style="animation-direction:${s<0?'reverse':'normal'}"/>`).join(''))+'</svg>',
+ S0+R(3,i=>`<path d="M${-100-i*22} 260V${-60}a${100+i*22} ${100+i*22} 0 0 1 ${200+i*44} 0V260" stroke-width="${5-i*2+.5}" opacity="${.95-i*.28}"/>`)+R(4,i=>`<g class="wave" style="animation-duration:${10+i*4}s"><path d="M-600 ${120+i*34}${R(12,()=>'q50 -34 100 0t100 0')}" stroke="#6fc3ff" stroke-width="2" opacity="${.55-i*.1}"/></g>`)+'</svg>',
+ S0+R(9,i=>{const a=i*2.4,d=70+i*21,q=26+(i*37%50);return `<g class="spin${i%2?' rev':''}"><circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" r="${q}" fill="#fff" fill-opacity=".28" stroke-width="2" stroke-opacity=".9"/><path d="M${Math.cos(a)*d-q*.6} ${Math.sin(a)*d-q*.2}a${q*.65} ${q*.65} 0 0 1 ${q*.4} -${q*.4}" stroke-width="4" stroke-linecap="round"/></g>`})+'</svg>',
+ S0+`<g class="spin"><circle r="212" stroke-width="16" opacity=".8"/><circle r="196" fill="currentColor" fill-opacity=".3" stroke="none"/>${R(10,i=>`<path transform="rotate(${i*36})" d="M0 -22L50 -160Q0 -206 -50 -160Z" fill="#cfe52e" fill-opacity=".85" stroke-width="5" stroke-linejoin="round"/>`)}</g></svg>`,
+ S0+`<g class="spin">${R(24,i=>`<path transform="rotate(${i*15})" d="M-5 -80L${i%2?-13:-24} -420H${i%2?13:24}L5 -80Z" fill="currentColor" stroke="none" opacity="${i%2?.12:.24}"/>`)}</g><g class="spin rev"><circle r="150" stroke-width="2" stroke-dasharray="3 13" stroke-linecap="round"/><circle r="186" stroke-width="5" stroke-dasharray="1 24" stroke-linecap="round"/></g></svg>`];
+const back=(o,i)=>`<div class="deco">${DECO[i]}</div><div class="ps">`+R(18,j=>{const q=(j*61.8+i*17)%100,t=9+(j*37%9);return `<span class="p ${o.pt}${o.pt=='eau'||o.pt=='lime'?' up':''}" style="--x:${q}%;--s:${o.pt=='lime'?16+j%4*5:7+j%5*3.5}px;--t:${t}s;--dl:-${(j*2.7)%t}s"></span>`})+'</div>'
+ +o.bk.map((g,j)=>`<div class="bk" style="left:${g[1]}%;top:${g[2]}%;width:${g[3]}vmin;--t:${4.5+j*.8}s;--dl:-${j*1.3}s"><img src="img/${g[0]}.webp" alt=""></div>`).join('');
+const orbit=o=>o.or.map((k,j)=>`<div class="orb" style="width:${[13,16,11,14,12][j]}vmin"><img src="img/${k}.webp" alt=""></div>`).join('');
+
+$('#mondes').style.height=P.length*115+'vh';
+$('#w').innerHTML=P.map((o,i)=>`<article class="world" style="--c1:${o.c1};--c2:${o.c2};--wi:${o.i};--hi:${o.h};--dk:${o.dk};z-index:${i}"><div class="sky"></div>${back(o,i)}
+${o.ing.map((g,j)=>j==1?ing(g,j):'').join('')}<div class="shade"></div><div class="bot"><div><img src="img/${o.k}.webp" alt="Flacon ${o.n}"><div class="sheen" style="--m:url(img/${o.k}.webp)"><b></b></div></div></div>
+<h2 class="name" aria-label="${o.n}">${[...o.n].map((x,j)=>`<i aria-hidden="true"><b style="--j:${j}">${x}</b></i>`).join('')}</h2>${orbit(o)}${o.ing.map((g,j)=>j!=1?ing(g,j):'').join('')}
+<div class="cap"><p><b>${fmt(o.p)}</b>Eau de parfum, 50 ml</p><div class="q" data-q="${i}" style="--b:${o.i};--f:${o.i=='#fff'||o.i=='#ffe9a8'?o.c2:'#fff'}"></div></div></article>`).join('');
+function ing(g,j){return `<div class="ing${j!=1?' fr':''}" data-x="${g[4]}" data-y="${g[5]}" style="left:${g[1]}%;top:${g[2]}%;width:${g[3]}vmin;--dl:-${j*1.7}s"><img src="img/${g[0]}.webp" alt=""></div>`}
+$('#dots').innerHTML=P.map((o,i)=>`<button data-go="${i}" aria-label="${o.n}"></button>`).join('');
+$('#strip div').innerHTML=[...P,...P].map(o=>`<span>${o.n}</span>`).join('').repeat(2);
+$('#coll').innerHTML=P.map((o,i)=>`<article class="card"><div class="ph"><img src="img/${o.k}.jpg" alt="Flacon ${o.n}"></div><strong>${o.n}</strong><small>${fmt(o.p)}</small><div class="q" data-q="${i}" style="--b:#111;--f:#fff"></div></article>`).join('');
+$('#row').innerHTML=[3,1,0,2,4].map(i=>`<img src="img/${P[i].k}.webp" alt="">`).join('');
+
+// accueil : la collection en manège, un flacon devant
+const O=[1,2,3,4,0],GL=['#c98a2e','#1b62e0','#d98a72','#5fa51c','#a3224f']; // ordre : Royal Blue, Clean Girl, Zeste, Emprise, Aimant
+$('#glows').innerHTML=O.map(i=>`<div class="glow" style="--g:${GL[i]}b3"></div>`).join('');
+$('#ring').innerHTML=O.map((i,j)=>`<button class="rb" data-r="${j}" aria-label="Mettre ${P[i].n} devant"><img src="img/${P[i].k}-n.webp" alt=""><img class="br" src="img/${P[i].k}.webp" alt=""><img class="mir" src="img/${P[i].k}-n.webp" alt=""></button>`).join('');
+const RB=$$('.rb').map(e=>({e,b:e.querySelector('.br')})),GW=$$('.glow'),HN=$('#hn');let pos=-1.2,goal=0,next=0,nm=-1;
+const near=(j,p)=>{let d=((j-p)%5+5)%5;return d>2.5?d-5:d};
+function ring(ms){const big=innerWidth>=900,h=clamp(y/(T.m-vh*.45||1)),Rx=big?Math.min(innerWidth*.25,vh*.46):Math.min(innerWidth*.37,vh*.3);
+  if(!next)next=ms+4200;
+  if(h>.03){next=ms+4200;if(((Math.round(goal)%5)+5)%5===4)goal++}else if(ms>next&&!calm.matches){goal++;next=ms+4200} // en défilant, le manège s'arrête et les flacons s'envolent
+  pos=calm.matches?goal:pos+(goal-pos)*.055;
+  RB.forEach((o,j)=>{const d=near(j,pos),t=d*1.2566,z=Math.cos(t),f=clamp(1-Math.abs(d)),e=h*h*(3-2*h),k=(.79+z*.21)*(1+e*f*.25);
+    o.e.style.transform=`translate(${Math.sin(t)*Rx*(1+e*5)}px,${-(1-z)*vh*.035-e*f*vh*1.15-e*(1-f)*vh*.12+Math.sin(ms/1300+j)*3}px) rotate(${Math.sin(t)*e*40+f*e*-10}deg) scale(${k})`;
+    o.e.style.zIndex=Math.round(z*10)+10;o.b.style.opacity=.32+.68*clamp((z+.4)/1.3);GW[j].style.opacity=f*(1-e*.9)});
+  const c=((Math.round(pos)%5)+5)%5;if(c!==nm){nm=c;HN.textContent=P[O[c]].n}HN.style.opacity=clamp(1-Math.abs(pos-Math.round(pos))*4)*clamp(1-h*5)}
+$('#ring').addEventListener('click',e=>{const q=e.target.closest('.rb');if(q){goal=Math.round(goal);goal+=Math.round(near(+q.dataset.r,goal));next=performance.now()+7000;if(calm.matches)ring(performance.now())}});
+let sx=null,sy=0;$('#haut').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('#haut').addEventListener('touchend',e=>{if(sx===null)return;const q=e.changedTouches[0],dx=q.clientX-sx;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(q.clientY-sy)*1.4){goal=Math.round(goal)-Math.sign(dx);next=performance.now()+7000}sx=null});
+
+// scène pilotée par le défilement
+const W=$$('.world').map(e=>({e,sky:e.querySelector('.sky'),nm:e.querySelector('.name'),let:[...e.querySelectorAll('.name i')],bot:e.querySelector('.bot'),sh:e.querySelector('.sheen b'),sd:e.querySelector('.shade'),cap:e.querySelector('.cap'),ing:[...e.querySelectorAll('.ing')],de:e.querySelector('.deco'),bk:[...e.querySelectorAll('.bk')],orb:[...e.querySelectorAll('.orb')],ps:e.querySelector('.ps'),q:9})),dots=$$('#dots button'),row=$$('#row img'),phs=$$('.ph img');
+// chaque nom prend la largeur de l'écran, sans jamais être coupé
+function fit(){W.forEach(w=>{const n=w.nm;n.style.fontSize='100px';const l=w.let.reduce((t,e)=>t+e.offsetWidth,0);n.style.fontSize=Math.min(100*(innerWidth-44)/l,innerHeight*.125,innerWidth*.2)+'px'})}
+let y=scrollY,on=false,act=-1,vh=innerHeight;
+const tops=()=>({m:$('#mondes').offsetTop,mh:$('#mondes').offsetHeight,s:$('#strip').offsetTop,f:$('#fin').offsetTop});let T=tops();
+const hold=d=>{const a=clamp((Math.abs(d)-.22)/.78,0,1.3);return Math.sign(d)*a*a*(3-2*Math.min(a,1))};
+function draw(){
+  const still=calm.matches,h=clamp(y/(T.m-vh*.45||1));
+  const tx=$('#htxt');tx.style.transform=`translateY(${still?0:-h*90}px)`;tx.style.opacity=clamp(1.15-h*1.8);
+  const t=clamp((y-T.m)/(T.mh-vh)*(P.length-1),0,P.length-1),k=Math.round(t);
+  W.forEach((w,i)=>{const d=t-i;{const v=Math.abs(d)<.999||i==k;w.e.style.visibility=v?'visible':'hidden';w.e.classList.toggle('live',v&&seen)}w.q=9;if(Math.abs(d)>=.999&&i!=k)return;
+    const q=hold(d),a=Math.abs(q);w.q=q;
+    w.sky.style.clipPath=i&&d<0?`circle(${Math.pow(clamp((d+.86)/.62),1.5)*170}vmax at 100% 45%)`:'none';
+    if(still){const v=i==k?1:0;[w.nm,w.bot,w.cap,w.sd,w.de,...w.bk,...w.ing].forEach(e=>e.style.visibility=v?'':'hidden');return}
+    w.let.forEach((n,j)=>{const z=clamp(a*4.5-(d<0?j:w.let.length-1-j)*.09,0,1);n.style.transform=`translateY(${(d<0?1:-1)*z*125}%) rotate(${(d<0?1:-1)*z*10}deg)`});
+    w.bot.style.transform=`perspective(900px) translate(${-q*105}vw,${a*-8}vh) rotateY(${q*70}deg) rotate(${-q*28-d*6}deg) scale(${1-a*.25})`;
+    w.sh.style.transform=`translateX(${-120+(d+.6)*330}%)`;w.sd.style.opacity=clamp(1-a*3);
+    w.ing.forEach((g,j)=>g.style.transform=`translate(${g.dataset.x*a*75}vw,${g.dataset.y*a*70-d*(j+1)*9}vh) rotate(${d*(60+j*45)}deg)`);
+    w.de.style.transform=`scale(${1-a*.55}) rotate(${i==1?0:d*50}deg)`;w.de.style.opacity=clamp(1.1-a*1.6);
+    w.bk.forEach((g,j)=>{const s=P[i].bk[j][1]<30?-1:1;g.style.transform=`translate(${s*a*(60+j*9)}vw,${-d*(6+j*4)}vh) rotate(${(P[i].bk[j][4]||0)+d*(40-j*22)}deg)`});
+    w.ps.style.opacity=clamp(1-a*2);
+    w.cap.style.opacity=clamp(1-a*4);w.cap.style.transform=`translateY(${a*60}px)`;w.cap.style.pointerEvents=a<.2?'':'none'});
+  const inM=y>T.m-32&&y<T.s-32;
+  if(k!=act){act=k;dots.forEach((b,i)=>b.classList.toggle('on',i==k))}
+  document.body.style.setProperty('--ink',inM?P[k].i:y>=T.s-32&&y<T.f-32?'#111':'#fff');
+  $('header').classList.toggle('solid',y>=T.s-32&&y<T.f-32);
+  if(!still){const f=clamp((y+vh-T.f)/(vh*1.1));row.forEach((r,i)=>{const s=i-2,e=1-Math.pow(1-clamp(f*1.7-Math.abs(s)*.18),3);r.style.transform=`translateY(${(1-e)*90+Math.abs(s)*7}%) rotate(${s*6*e}deg)`});
+    phs.forEach(p=>{const b=p.parentNode.getBoundingClientRect();if(b.bottom>0&&b.top<vh)p.style.transform=`translateY(${-10.500*clamp(1-(b.top+b.height)/(vh+b.height))}%)`})}
+}
+function loop(){const g=scrollY-y;y=calm.matches||Math.abs(g)>vh*3?scrollY:y+g*.16;if(Math.abs(scrollY-y)<.4){y=scrollY;on=false}draw();if(on)requestAnimationFrame(loop)}
+// ingrédients en orbite : ils passent derrière le flacon puis devant
+let seen=false;
+function turn(ms){if(!seen||calm.matches)return;const rx=Math.min(innerWidth*.4,vh*.36),ry=vh*.155;
+  W.forEach(w=>{const a=Math.abs(w.q);if(a>1)return;w.orb.forEach((g,j)=>{const t=ms/3800+j*6.283/w.orb.length,z=Math.sin(t),f=z>0;
+    if(g._f!==f){g._f=f;g.classList.toggle('av',f)}
+    g.style.transform=`translate(-50%,-50%) translate(${Math.cos(t)*rx*(1+a*2.2)}px,${z*ry-a*vh*.2}px) rotate(${ms/45+j*70}deg) scale(${.78+z*.26})`;g.style.opacity=clamp(1-a*1.6)})});
+  requestAnimationFrame(turn)}
+const kick=()=>{if(!on){on=true;requestAnimationFrame(loop)}};
+addEventListener('scroll',kick,{passive:true});
+const ro=new ResizeObserver(()=>{vh=innerHeight;T=tops();fit();size();kick()});
+
+// poussière d'or attirée par le doigt
+const cv=$('#dust'),g=cv.getContext('2d');let cw,ch,D=[],m=null,live=true;
+function size(){const r=Math.min(devicePixelRatio||1,1.5);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*r;cv.height=ch*r;g.setTransform(r,0,0,r,0,0);if(!D.length)D=Array.from({length:90},()=>({x:Math.random()*cw,y:Math.random()*ch,vx:0,vy:0,r:.6+Math.random()*1.9,s:Math.random()*6}))}
+function dust(ms){if(!live)return;ring(ms);g.clearRect(0,0,cw,ch);g.fillStyle='#ffd98a';
+  for(const p of D){if(m){const dx=m.x-p.x,dy=m.y-p.y,l=Math.hypot(dx,dy)+30,f=Math.min(1.3,130/l)*.35;p.vx+=dx/l*f-dy/l*f*.7;p.vy+=dy/l*f+dx/l*f*.7}
+    p.vx+=Math.sin(ms/1400+p.s)*.008;p.vy-=.006;p.vx*=.96;p.vy*=.96;p.x=(p.x+p.vx+cw)%cw;p.y=(p.y+p.vy+ch)%ch;
+    g.globalAlpha=.3+.6*Math.abs(Math.sin(ms/900+p.s));g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
+  requestAnimationFrame(dust)}
+const at=e=>{const b=cv.getBoundingClientRect(),q=e.touches?e.touches[0]:e;m={x:q.clientX-b.left,y:q.clientY-b.top}},off=()=>m=null,H=$('#haut');
+H.addEventListener('pointermove',at);H.addEventListener('pointerleave',off);H.addEventListener('touchstart',at,{passive:true});H.addEventListener('touchmove',at,{passive:true});H.addEventListener('touchend',off);
+const io=new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting&&!calm.matches;if(live&&!was)requestAnimationFrame(dust)});live=false;
+
+const iw=new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;draw();if(seen&&!was)requestAnimationFrame(turn)});
+// cartes : ouverture et inclinaison
+const rev=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');e.target.classList.add('in');rev.unobserve(e.target)}}),{threshold:.12});
+$$('.card').forEach(e=>{if(!calm.matches){e.classList.add('wait');rev.observe(e)}
+  e.addEventListener('pointermove',v=>{if(v.pointerType!='mouse'||calm.matches)return;const b=e.getBoundingClientRect();e.style.setProperty('--ry',((v.clientX-b.left)/b.width-.5)*14+'deg');e.style.setProperty('--rx',(.5-(v.clientY-b.top)/b.height)*12+'deg')});
+  e.addEventListener('pointerleave',()=>{e.style.setProperty('--rx','0deg');e.style.setProperty('--ry','0deg')})});
+
+// panier
+const cart={},S=$('#sheet');let msg=false;
+// bouton « Ajouter » qui devient un compteur dès le premier flacon
+function qs(){$$('.q').forEach(e=>{const i=e.dataset.q,n=cart[i]||0,o=e._n;if(o===n)return;e._n=n;const f=e.contains(document.activeElement);
+  if(o>0&&n>0){e.querySelector('span').textContent=n;return}
+  e.innerHTML=n?`<div class="st" role="group" aria-label="Quantité de ${P[i].n}"><button data-d="${i}" data-v="-1" aria-label="Un de moins">−</button><span aria-live="polite">${n}</span><button data-add="${i}" aria-label="Un de plus">+</button></div>`:`<button class="pill" data-add="${i}" aria-label="Ajouter ${P[i].n} au panier">Ajouter</button>`;
+  if(f)e.querySelector('[data-add]').focus({preventScroll:true})})}
+const count=()=>{qs();$('#n').textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+function add(i,from){cart[i]=(cart[i]||0)+1;qs();
+  const end=()=>{count();if(!calm.matches)$('#bag').animate([{transform:'scale(1)'},{transform:'scale(1.45) rotate(-10deg)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})};
+  if(calm.matches)return end();
+  const a=from.getBoundingClientRect(),b=$('#bag').getBoundingClientRect(),f=new Image();f.src=`img/${P[i].k}.webp`;f.className='fly';f.alt='';
+  const h=Math.min(a.height,vh*.6),w=h*.352,x=a.left+a.width/2-w/2,yy=a.top+a.height/2-h/2;f.style.cssText=`left:${x}px;top:${yy}px;height:${h}px;width:${w}px`;document.body.append(f);
+  const dx=b.right-34-x-w/2,dy=b.top+22-yy-h/2;
+  f.animate([{transform:'none',offset:0},{transform:`translate(${dx*.15}px,${-h*.12}px) rotate(-14deg) scale(1.06)`,offset:.3,easing:'cubic-bezier(.6,0,.8,.4)'},{transform:`translate(${dx}px,${dy}px) rotate(200deg) scale(.04)`,offset:1}],{duration:900,easing:'ease-out'}).onfinish=()=>{f.remove();end()}}
+function sheet(){const L=Object.keys(cart).filter(i=>cart[i]>0),tot=L.reduce((s,i)=>s+P[i].p*cart[i],0);
+  S.innerHTML='<h2>Ton panier</h2><button class="x" data-x>Fermer</button>'+(L.length?L.map(i=>`<div class="li"><img src="img/${P[i].k}.webp" alt=""><div><b>${P[i].n}</b>${fmt(P[i].p*cart[i])}</div><button data-d="${i}" data-v="-1" aria-label="Retirer un ${P[i].n}">−</button><span>${cart[i]}</span><button data-d="${i}" data-v="1" aria-label="Ajouter un ${P[i].n}">+</button></div>`).join('')+`<div class="tot"><span>Total</span><span>${fmt(tot)}</span></div>`+(msg?`<pre>Bonjour SafiLuxe, je souhaite commander\u00a0:\n\n${L.map(i=>cart[i]+' x '+P[i].n+' (50 ml)').join('\n')}\n\nTotal : ${fmt(tot)}</pre><p>Sur le vrai site, WhatsApp s’ouvre ici avec ce message. L’aperçu n’envoie rien.</p>`:'<button class="pill" data-w style="--b:#0f7a3d;--f:#fff">Commander sur WhatsApp</button>'):'<p>Il est vide. Ajoute un parfum pour voir le flacon s’envoler.</p>');count()}
+const open=()=>{msg=false;sheet();S.showModal()};
+$('#bag').onclick=open;$('#see').onclick=open;
+document.addEventListener('click',e=>{const q=e.target.closest('[data-add],[data-go],[data-x],[data-d],[data-w]');if(e.target==S)return S.close();if(!q)return;const s=q.dataset;
+  if('add'in s)add(+s.add,q.closest('.world')?.querySelector('.bot')||q.closest('.card').querySelector('.ph'));
+  else if('go'in s)scrollTo({top:T.m+(T.mh-vh)*s.go/(P.length-1),behavior:calm.matches?'auto':'smooth'});
+  else if('x'in s)S.close();else if('w'in s){msg=true;sheet();S.scrollTop=9999}else{cart[s.d]=Math.max(0,cart[s.d]+ +s.v);sheet()}});
+qs();fit();document.fonts?.ready.then(()=>{fit();T=tops();draw()});size();draw();ring(performance.now());ro.observe(document.body);io.observe(H);iw.observe($('#mondes'));
+}
+</script>
+</body>
+</html>
