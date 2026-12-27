@@ -424,7 +424,7 @@ $('#pick').innerHTML=P.map((o,i)=>`<button data-add="${i}" aria-label="Ajouter $
 const open=()=>{go(1);P.forEach((_,i)=>was[i]=0);S.showModal();sheet();};
 $('#bag').onclick=open;$('#see').onclick=open;
 // « Effectuer un achat » : la page glisse vers le premier parfum, comme avec le doigt
-let gl=0;const halt=()=>{cancelAnimationFrame(gl);gl=0};['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>gl&&halt(),{passive:true}));
+let gl=0;const halt=()=>{cancelAnimationFrame(gl);gl=0};addEventListener('touchstart',()=>gl&&halt(),{passive:true});addEventListener('wheel',e=>{if(gl&&(e.deltaY<-25||e.deltaY>90))halt()},{passive:true}); // l'inertie du trackpad n'arrête pas le glissement
 $('#buy').onclick=()=>{halt();T=tops();const a=scrollY,b=T.m;if(calm.matches)return scrollTo(0,b);let t0=0;
   const f=ms=>{t0=t0||ms;const p=clamp((ms-t0)/1700),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,a+(b-a)*e);gl=p<1?requestAnimationFrame(f):0};gl=requestAnimationFrame(f)};
 S.addEventListener('close',()=>count());
