@@ -88,7 +88,7 @@ header a{font:var(--di) 400 calc(22px*var(--k)) var(--d);text-transform:var(--dc
 .name i:last-child{letter-spacing:0}
 .name i b{display:inline-block;font-weight:400;animation:foil 5s calc(var(--j)*.09s) infinite}
 @keyframes foil{0%,30%,100%{color:var(--wi)}14%{color:var(--hi)}}
-.bot{position:absolute;left:50%;top:10%;height:59%;aspect-ratio:290/820;translate:-50% 0;will-change:transform}
+.bot{transform-origin:50% 64%;position:absolute;left:50%;top:10%;height:59%;aspect-ratio:290/820;translate:-50% 0;will-change:transform}
 .bot>div{height:100%;position:relative;animation:float 6s ease-in-out infinite}
 .bot img{height:100%;width:100%;object-fit:contain;object-position:50% 100%}
 .sheen{position:absolute;inset:0;-webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat;overflow:hidden}
@@ -121,11 +121,13 @@ header a{font:var(--di) 400 calc(22px*var(--k)) var(--d);text-transform:var(--dc
 .cap b{display:block;font-size:20px;font-weight:600}
 #dots{position:absolute;z-index:3;right:6px;top:50%;translate:0 -50%;display:grid}
 #dots button{width:32px;height:36px;display:grid;place-items:center}
+#w{position:absolute;inset:0;isolation:isolate}
+#jus{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
 #dots button::after{content:"";width:7px;height:7px;border-radius:9px;background:var(--ink);opacity:.45;transition:height .35s,opacity .35s}
 #dots .on::after{height:26px;opacity:1}
 @media(min-width:900px){.deco{width:112vmin;height:112vmin;margin:-56vmin 0 0 -56vmin;top:38%}.cap{left:50%;right:auto;translate:-50% 0;width:560px}.bot{height:61%;top:9%}}
 </style>
-<section id="mondes"><div class="pin"><div id="w"></div><nav id="dots" aria-label="Aller à un parfum"></nav></div></section>
+<section id="mondes"><div class="pin"><div id="w"></div><canvas id="jus" aria-hidden="true"></canvas><nav id="dots" aria-label="Aller à un parfum"></nav></div></section>
 
 <style>
 #strip{background:#fff;color:#111;overflow:hidden;padding:84px 0 0}
@@ -295,7 +297,7 @@ const back=(o,i)=>`<div class="deco">${DECO[i]}</div><div class="ps">`+R(18,j=>{
  +o.bk.map((g,j)=>`<div class="bk" style="left:${g[1]}%;top:${g[2]}%;width:${g[3]}vmin;--t:${4.5+j*.8}s;--dl:-${j*1.3}s"><img src="img/${g[0]}.webp?v=2" alt=""></div>`).join('');
 const orbit=o=>o.or.map((k,j)=>`<div class="orb" style="width:${[13,16,11,14,12][j]}vmin"><img src="img/${k}.webp?v=2" alt=""></div>`).join('');
 
-$('#mondes').style.height=P.length*115+'vh';
+$('#mondes').style.height=P.length*150+'vh';
 $('#w').innerHTML=P.map((o,i)=>`<article class="world" style="--c1:${o.c1};--c2:${o.c2};--wi:${o.i};--hi:${o.h};--dk:${o.dk};z-index:${i}"><div class="sky"></div>${back(o,i)}
 ${o.ing.map((g,j)=>j==1?ing(g,j):'').join('')}<div class="shade"></div><div class="bot"><div><img src="img/${o.k}.webp?v=2" alt="Flacon ${o.n}"><div class="sheen" style="--m:url(img/${o.k}.webp?v=2)"><b></b></div></div></div>
 <h2 class="name" aria-label="${o.n}">${[...o.n].map((x,j)=>`<i aria-hidden="true"><b style="--j:${j}">${x}</b></i>`).join('')}</h2>${orbit(o)}${o.ing.map((g,j)=>j!=1?ing(g,j):'').join('')}
@@ -329,28 +331,67 @@ const W=$$('.world').map(e=>({e,sky:e.querySelector('.sky'),nm:e.querySelector('
 function fit(){W.forEach(w=>{const n=w.nm;n.style.fontSize='100px';const l=w.let.reduce((t,e)=>t+e.offsetWidth,0);n.style.fontSize=Math.min(100*(innerWidth-44)/l,innerHeight*.125,innerWidth*.2)+'px'})}
 let y=scrollY,on=false,act=-1,vh=innerHeight;
 const tops=()=>({m:$('#mondes').offsetTop,mh:$('#mondes').offsetHeight,s:$('#strip').offsetTop,f:$('#fin').offsetTop});let T=tops();
-const hold=d=>{const a=clamp((Math.abs(d)-.22)/.78,0,1.3);return Math.sign(d)*a*a*(3-2*Math.min(a,1))};
+// plongée : on entre dans le flacon, on traverse le parfum, on ressort dans le décor suivant
+const ease=v=>{v=clamp(v);return v*v*(3-2*v)},IN=u=>ease((u-.1)/.42),OUT=u=>1-ease((u-.5)/.42);
+const JUS=[[.10,.17,.62],[.04,.62,.86],[.97,.55,.44],[.10,.62,.30],[.96,.68,.10]];
+const jc=$('#jus'),gx=jc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});let U=null;
+if(gx){const sh=(t,c)=>{const o=gx.createShader(t);gx.shaderSource(o,c);gx.compileShader(o);if(!gx.getShaderParameter(o,gx.COMPILE_STATUS))console.error(gx.getShaderInfoLog(o));return o},pr=gx.createProgram();
+gx.attachShader(pr,sh(gx.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'));
+gx.attachShader(pr,sh(gx.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 r;uniform float t,f,h,m,u;uniform vec3 a,b;
+float H(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float N(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(H(i),H(i+vec2(1,0)),q.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),q.x),q.y);}
+// reflets de lumière dans le liquide
+float C(vec2 p){p=mod(p,6.28318)-250.;vec2 i=p;float c=1.;for(int n=0;n<4;n++){float k=t*.45*(1.-.35*float(n));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1./length(vec2(p.x/(sin(i.x+k)/.005),p.y/(cos(i.y+k)/.005)));}
+  c=1.17-pow(c/4.,1.4);return clamp(pow(abs(c),8.),0.,1.3);}
+void main(){
+  float s=min(r.x,r.y);vec2 p=(gl_FragCoord.xy-r*vec2(.5,.52))/s;float M=length(r)/s*.6,d=length(p);
+  float w=(N(p*3.+t*.5)-.5)*.16+(N(p*8.-t*.7)-.5)*.05;
+  float ei=f*(M+.2)-d-w*min(1.,f*4.),eo=h>0.?d+w*min(1.,h*4.)-h*(M+.2):1.;
+  float al=smoothstep(0.,.012,ei)*smoothstep(0.,.012,eo);if(al<.004){gl_FragColor=vec4(0.);return;}
+  vec3 k=mix(a,b,smoothstep(-.25,.25,m-.5+(N(p*2.+t*.2)-.5)*.6+(d-.4)*-.25));
+  float z=mix(2.6,.75,u);vec2 q=p*z;q+=.12*vec2(N(q*2.+t*.3),N(q*2.-t*.3));
+  float ca=C(q*5.+vec2(0.,t*.25)),ray=pow(N(vec2(atan(p.y+.9,p.x)*7.,t*.25)),2.);
+  vec3 col=k*(.34+.85*exp(-d*1.5))+k*ca*.75+vec3(1.,.82,.45)*(ca*ca*.35+ray*.16*exp(-d));
+  // bulles : trois profondeurs, elles filent vers nous pendant la traversée
+  for(int L=0;L<3;L++){float l=float(L),g=(3.2+l*2.4)*mix(1.9,.62,u);vec2 v=p*g-vec2(sin(t*.3+l)*.2,t*(.34+l*.16)),c=floor(v),e=fract(v)-.5;float n=H(c+l*17.3);
+    if(n>.42){vec2 o=(vec2(H(c+3.1),H(c+7.7))-.5)*.42;float R=.07+.2*H(c+5.5),x=length(e-o);
+      float ri=smoothstep(R,R-.018,x)*smoothstep(R*.55,R,x),sp=smoothstep(R*.3,0.,length(e-o-vec2(-.36,.38)*R)),bo=smoothstep(R*.5,R*.2,abs(length(e-o-vec2(.1,-.1)*R)-R*.62))*step(x,R)*.12;
+      vec3 tint=n>.8?vec3(1.,.8,.38):vec3(1.);col=mix(col,col*1.25+.05,step(x,R)*.5);col+=tint*(ri*.62+sp*.95+bo)*(1.-l*.22);}}
+  // paillettes d'or
+  vec2 v=p*16.*mix(1.8,.6,u)-vec2(0.,t*.5),c=floor(v);float n=H(c);if(n>.86)col+=vec3(1.,.78,.32)*smoothstep(.16,0.,length(fract(v)-.5-(vec2(H(c+1.),H(c+2.))-.5)*.6))*(.35+.65*abs(sin(t*2.+n*40.)));
+  // liseré lumineux de la surface
+  float ed=min(ei,h>0.?eo:9.);col+=(vec3(1.,.95,.82)*exp(-ed*38.)*.9+k*exp(-ed*9.)*.5);
+  gl_FragColor=vec4(min(col,1.)*al,al);}`));
+gx.linkProgram(pr);if(gx.getProgramParameter(pr,gx.LINK_STATUS)){gx.useProgram(pr);gx.bindBuffer(gx.ARRAY_BUFFER,gx.createBuffer());gx.bufferData(gx.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gx.STATIC_DRAW);gx.enableVertexAttribArray(0);gx.bindAttribLocation(pr,0,'v');const vl=gx.getAttribLocation(pr,'v');gx.enableVertexAttribArray(vl);gx.vertexAttribPointer(vl,2,gx.FLOAT,false,0,0);
+  U={};['r','t','f','h','m','u','a','b'].forEach(n=>U[n]=gx.getUniformLocation(pr,n))}}
+let jt=0; // position de la traversée, écrite par draw()
+function jus(ms){const i=Math.min(P.length-2,Math.floor(jt)),u=jt-i,f=ease((u-.2)/.3),h=ease((u-.53)/.36),go=f>0&&h<1&&!calm.matches;
+  jc.style.display=go?'block':'none';if(!go)return;
+  if(!U){jc.style.background=`rgb(${JUS[u<.5?i:i+1].map(v=>v*255|0)})`;jc.style.opacity=f*(1-h);return}
+  const q=Math.min(1,900/Math.max(jc.clientWidth,jc.clientHeight)),W0=Math.round(jc.clientWidth*q),H0=Math.round(jc.clientHeight*q);if(jc.width!=W0||jc.height!=H0){jc.width=W0;jc.height=H0;gx.viewport(0,0,W0,H0)}
+  gx.uniform2f(U.r,W0,H0);gx.uniform1f(U.t,ms/1000%600);gx.uniform1f(U.f,f);gx.uniform1f(U.h,h);gx.uniform1f(U.m,ease((u-.4)/.22));gx.uniform1f(U.u,ease((u-.2)/.66));gx.uniform3fv(U.a,JUS[i]);gx.uniform3fv(U.b,JUS[i+1]);gx.drawArrays(gx.TRIANGLES,0,3)}
 function draw(){
   const still=calm.matches,h=clamp(y/(T.m-vh*.5||1));
   const sp=innerWidth<=700?innerWidth*.158:Math.min(innerWidth*.145,vh*.27),e0=still?0:h*h*(3-2*h);
   row.forEach((r,i)=>{const q=i-2;r.style.transform=`translate(${q*sp*(1+e0*.5)}px,${Math.abs(q)*3.2}vh) translateY(${e0*(100-Math.abs(q)*8)}%) rotate(${q*((innerWidth<=700?3:6)+e0*7)}deg)`});
   $('#hh').style.opacity=clamp(1.2-h*1.7);$('#hh').style.transform=`translateY(${still?0:-h*70}px)`;
   const t=clamp((y-T.m)/(T.mh-vh)*(P.length-1),0,P.length-1),k=Math.round(t);
-  W.forEach((w,i)=>{const d=t-i;{const v=Math.abs(d)<.999||i==k;w.e.style.visibility=v?'visible':'hidden';w.e.classList.toggle('live',v&&seen)}w.q=9;if(Math.abs(d)>=.999&&i!=k)return;
-    const q=hold(d),a=Math.abs(q);w.q=q;
-    w.sky.style.clipPath=i&&d<0?`circle(${Math.pow(clamp((d+.86)/.62),1.5)*170}vmax at 100% 45%)`:'none';
+  jt=t;
+  W.forEach((w,i)=>{const d=t-i;{const v=still?i==k:d>=0?d<.52||i==P.length-1:d>-.48;w.e.style.visibility=v?'visible':'hidden';w.e.classList.toggle('live',v&&seen)}w.q=9;if(w.e.style.visibility=='hidden')return;
+    const a=still?0:d>=0?IN(d):OUT(1+d);w.q=a;
     if(still){const v=i==k?1:0;[w.nm,w.bot,w.cap,w.sd,w.de,...w.bk,...w.ing].forEach(e=>e.style.visibility=v?'':'hidden');return}
     w.let.forEach((n,j)=>{const z=clamp(a*4.5-(d<0?j:w.let.length-1-j)*.09,0,1);n.style.transform=`translateY(${(d<0?1:-1)*z*125}%) rotate(${(d<0?1:-1)*z*10}deg)`});
-    w.bot.style.transform=`perspective(900px) translate(${-q*105}vw,${a*-8}vh) rotateY(${q*70}deg) rotate(${-q*28-d*6}deg) scale(${1-a*.25})`;
+    w.bot.style.transform=d>=0?`translateY(${a*2}vh) scale(${1+Math.pow(a,2.4)*7}) rotate(${a*5}deg)`:`translateY(${a*10}vh) scale(${1+a*1.5}) rotate(${a*-8}deg)`;
     w.sh.style.transform=`translateX(${-120+(d+.6)*330}%)`;w.sd.style.opacity=clamp(1-a*3);
     w.ing.forEach((g,j)=>g.style.transform=`translate(${g.dataset.x*a*75}vw,${g.dataset.y*a*70-d*(j+1)*9}vh) rotate(${d*(60+j*45)}deg)`);
-    w.de.style.transform=`scale(${1-a*.55}) rotate(${i==1?0:d*50}deg)`;w.de.style.opacity=clamp(1.1-a*1.6);
+    w.de.style.transform=`scale(${1+a*1.6}) rotate(${i==1?0:d*50}deg)`;w.de.style.opacity=clamp(1.1-a*1.6);
     w.bk.forEach((g,j)=>{const s=P[i].bk[j][1]<30?-1:1;g.style.transform=`translate(${s*a*(60+j*9)}vw,${-d*(6+j*4)}vh) rotate(${(P[i].bk[j][4]||0)+d*(40-j*22)}deg)`});
     w.ps.style.opacity=clamp(1-a*2);
     w.cap.style.opacity=clamp(1-a*4);w.cap.style.transform=`translateY(${a*60}px)`;w.cap.style.pointerEvents=a<.2?'':'none'});
   const inM=y>T.m-32&&y<T.s-32;
   if(k!=act){act=k;dots.forEach((b,i)=>b.classList.toggle('on',i==k))}
-  document.body.style.setProperty('--ink',inM?P[k].i:y>=T.s-32&&y<T.f-32?'#111':'#fff');
+  document.body.style.setProperty('--ink',inM?(Math.abs(t-k)>.3&&k!=t?'#fff':P[k].i):y>=T.s-32&&y<T.f-32?'#111':'#fff');
   $('header').classList.toggle('solid',y>=T.s-32&&y<T.f-32);
   if(!still){
     phs.forEach(p=>{const b=p.parentNode.getBoundingClientRect();if(b.bottom>0&&b.top<vh)p.style.transform=`translateY(${-10.500*clamp(1-(b.top+b.height)/(vh+b.height))}%)`})}
@@ -358,7 +399,7 @@ function draw(){
 function loop(){const g=scrollY-y;y=calm.matches||Math.abs(g)>vh*3?scrollY:y+g*.16;if(Math.abs(scrollY-y)<.4){y=scrollY;on=false}draw();if(on)requestAnimationFrame(loop)}
 // ingrédients en orbite : ils passent derrière le flacon puis devant
 let seen=false;
-function turn(ms){if(!seen||calm.matches)return;const rx=Math.min(innerWidth*.4,vh*.36),ry=vh*.155;
+function turn(ms){if(!seen||calm.matches)return;jus(ms);const rx=Math.min(innerWidth*.4,vh*.36),ry=vh*.155;
   W.forEach(w=>{const a=Math.abs(w.q);if(a>1)return;w.orb.forEach((g,j)=>{const t=ms/3800+j*6.283/w.orb.length,z=Math.sin(t),f=z>0;
     if(g._f!==f){g._f=f;g.classList.toggle('av',f)}
     g.style.transform=`translate(-50%,-50%) translate(${Math.cos(t)*rx*(1+a*2.2)}px,${z*ry-a*vh*.2}px) rotate(${ms/45+j*70}deg) scale(${.78+z*.26})`;g.style.opacity=clamp(1-a*1.6)})});
